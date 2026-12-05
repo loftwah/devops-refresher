@@ -6,12 +6,12 @@ Create a CodePipeline that deploys the in-repo Helm chart to EKS on pushes to `m
 
 ## Why a separate lab and pipeline?
 
-- Lab 15 builds and deploys to ECS earlier in the sequence. To keep ordering strict and avoid re-numbering, this lab adds an EKS pipeline at the end (21) rather than modifying the earlier ECS pipeline.
+- Lab 15 builds and deploys to ECS earlier in the sequence. To keep ordering strict and avoid re-numbering, this lab adds an EKS pipeline at the end (20) rather than modifying the earlier ECS pipeline.
 - Both pipelines trigger from the same GitHub repo/branch. This is supported. The EKS pipeline waits for the image tag (`<git-sha>`) to appear in ECR before deploying.
 
 ## Prerequisites
 
-- Labs 17–20 applied (EKS cluster, controllers, ESO, app chart ready).
+- Labs 17–19 applied (EKS cluster, controllers, ESO, app chart ready).
 - IAM lab (06) applied (provides CodePipeline/CodeBuild roles via remote state).
 - CodeConnections GitHub connection exists (same as Lab 15).
 - Cluster RBAC: map the CodeBuild role to your EKS cluster in `aws-auth` (staging shortcut uses `system:masters`). Use the helper script:

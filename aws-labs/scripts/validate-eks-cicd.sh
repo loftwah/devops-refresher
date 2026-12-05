@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-# Validates Lab 21 – CI/CD for EKS
+# Validates Lab 20 – CI/CD for EKS
 # - Pipeline and CodeBuild project exist
 # - IAM roles exist; CodeBuild role can DescribeCluster
 
@@ -24,11 +24,17 @@ aws_cli() {
   aws --profile "$PROFILE" --region "$REGION" "$@"
 }
 
+stack_paths() {
+  local root
+  root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")"/.. && pwd)"
+  iam_dir="$root/06-iam"
+  eks_cd_dir="$root/20-cicd-eks-pipeline"
+  [[ -d "$iam_dir" ]] || { err "Missing IAM stack: $iam_dir"; return 1; }
+  [[ -d "$eks_cd_dir" ]] || { err "Missing EKS deployment stack: $eks_cd_dir"; return 1; }
+}
+
 read_tf_outputs() {
   require terraform; require jq
-  local iam_dir eks_cd_dir
-  iam_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")"/../06-iam && pwd)"
-  eks_cd_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")"/../21-cicd-eks-pipeline && pwd)"
   terraform -chdir="$iam_dir" init -input=false >/dev/null || true
   local iam_out
   iam_out=$(terraform -chdir="$iam_dir" output -json 2>/dev/null || echo '{}')
@@ -66,6 +72,12 @@ check_iam() {
 }
 
 main() {
+  local iam_dir eks_cd_dir
+  stack_paths
+  if [[ "${1:-}" == "--paths-only" ]]; then
+    printf 'iam=%s\neks=%s\n' "$iam_dir" "$eks_cd_dir"
+    return
+  fi
   require aws; require jq
   read_tf_outputs
   check_pipeline
