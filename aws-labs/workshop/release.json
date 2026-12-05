@@ -1,0 +1,96 @@
+{
+  "kind": "synthetic; no AWS calls",
+  "failedAt": 20,
+  "candidate": {
+    "revision": "demo-v42",
+    "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "lastGood": {
+    "revision": "demo-v41",
+    "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "ecs": {
+    "ready": {
+      "revision": "demo-v42",
+      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ready": true,
+      "status": 200,
+      "via": "service",
+      "observedAt": 30
+    },
+    "stale": {
+      "revision": "demo-v41",
+      "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "ready": true,
+      "status": 200,
+      "via": "service",
+      "observedAt": 10
+    },
+    "wrong-image": {
+      "revision": "demo-v42",
+      "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "ready": true,
+      "status": 200,
+      "via": "service",
+      "observedAt": 30
+    },
+    "direct": {
+      "revision": "demo-v42",
+      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ready": false,
+      "status": 200,
+      "via": "workload",
+      "observedAt": 20
+    },
+    "rollback": {
+      "revision": "demo-v41",
+      "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "ready": true,
+      "status": 200,
+      "via": "service",
+      "observedAt": 30
+    }
+  },
+  "eks": {
+    "ready": {
+      "revision": "demo-v42",
+      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ready": true,
+      "status": 200,
+      "via": "service",
+      "observedAt": 30
+    },
+    "stale": {
+      "revision": "demo-v41",
+      "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "ready": true,
+      "status": 200,
+      "via": "service",
+      "observedAt": 10
+    },
+    "wrong-image": {
+      "revision": "demo-v42",
+      "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "ready": true,
+      "status": 200,
+      "via": "service",
+      "observedAt": 30
+    },
+    "direct": {
+      "revision": "demo-v42",
+      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ready": false,
+      "status": 200,
+      "via": "workload",
+      "observedAt": 20
+    },
+    "rollback": {
+      "revision": "demo-v41",
+      "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "ready": true,
+      "status": 200,
+      "via": "service",
+      "observedAt": 35
+    }
+  }
+}
